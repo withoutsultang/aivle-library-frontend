@@ -116,3 +116,7 @@ npm run build
 - [검증 기록](docs/VERIFICATION.md) · [제3자 자료와 출처](docs/THIRD_PARTY.md)
 
 **김건우 · [GitHub](https://github.com/withoutsultang)** | KT AIVLE 팀 프로젝트 기반 개인 포트폴리오
+
+## 도서 목록 응답 순서 검증
+
+정렬 또는 페이지를 바꾸면 마지막 요청의 결과가 표시됩니다. 저장소 루트에서 `npm ci` 후 `npm test -- src/pages/BookList.test.jsx`로 이전 성공·실패 응답이 늦게 도착하는 두 경우를 확인할 수 있습니다.

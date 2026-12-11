@@ -22,6 +22,7 @@ export default function BookList() {
 
     // 도서 목록 조회 (정렬 및 페이지 필터 적용)
     useEffect(() => {
+        let active = true;
         const fetchBooks = async () => {
             try {
                 const response = await api.get("/books", {
@@ -32,11 +33,13 @@ export default function BookList() {
                     },
                 });
 
+                if (!active) return;
                 const { content, totalPages } = response.data.data;
 
                 setBooks(content || []);
                 setTotalPages(totalPages || 0);
             } catch (error) {
+                if (!active) return;
                 console.error("Failed to fetch books:", error);
 
                 alert(
@@ -49,6 +52,7 @@ export default function BookList() {
         };
 
         fetchBooks();
+        return () => { active = false; };
     }, [sortOrder, page]);
 
     //정렬
